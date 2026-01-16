@@ -1,50 +1,41 @@
-class Vehicle:
-    def __init__(self, brand, speed, fuel):
-        self.brand = brand
-        self.speed = speed
-        self.fuel = fuel
+# 🚘 Vehicle Class Project
 
-    def start(self):
-        print("Vehicle started")
+This project demonstrates **Object-Oriented Programming (OOP)** in Python using a base `Vehicle` class and three specialized subclasses: `Car`, `Bike`, and `Truck`.  
+It shows how **inheritance** and **method overriding** work in practice.
 
-    def stop(self):
-        print("Vehicle stopped")
+---
 
-    def refuel(self, amount):
-        self.fuel += amount
-        print(f"Refueled {amount} liters. Current fuel: {self.fuel}")
+## 📂 File Overview
 
-class Car(Vehicle):
-    def __init__(self, brand, speed, fuel, doors):
-        super().__init__(brand, speed, fuel)
-        self.doors = doors
+The file contains:
 
-    def start(self):
-        print(f"{self.brand} car engine roaring...")
+- **Vehicle (Base Class)**
+  - Attributes: `brand`, `speed`, `fuel`
+  - Methods:
+    - `start()` → Starts the vehicle
+    - `stop()` → Stops the vehicle
+    - `refuel(amount)` → Adds fuel and prints updated fuel level
 
-class Bike(Vehicle):
-    def __init__(self, brand, speed, fuel, bike_type):
-        super().__init__(brand, speed, fuel)
-        self.bike_type = bike_type
+- **Car (Subclass of Vehicle)**
+  - Extra attribute: `doors`
+  - Overrides `start()` with car-specific behavior
 
-    def start(self):
-        print(f"{self.brand} {self.bike_type} bike zooming...")
+- **Bike (Subclass of Vehicle)**
+  - Extra attribute: `bike_type` (e.g., sports, cruiser)
+  - Overrides `start()` with bike-specific behavior
 
-class Truck(Vehicle):
-    def __init__(self, brand, speed, fuel, capacity):
-        super().__init__(brand, speed, fuel)
-        self.capacity = capacity
+- **Truck (Subclass of Vehicle)**
+  - Extra attribute: `capacity` (in tons)
+  - Overrides `start()` with truck-specific behavior
+                    
+---
 
-    def start(self):
-        print(f"{self.brand} truck hauling {self.capacity} tons...")
+## ▶️ How to Run
 
-# Testing
-car = Car("Toyota", 180, 50, 4)
-bike = Bike("Yamaha", 120, 15, "sports")
-truck = Truck("Volvo", 100, 200, 20)
+1. Save the code in a file named `vehicle.py`.
+2. Run the file in your terminal:
 
-car.start()
-bike.start()
-truck.start()
+```bash
+python vehicle.py
 
-    
+
